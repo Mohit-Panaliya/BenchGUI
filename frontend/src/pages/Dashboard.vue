@@ -39,7 +39,7 @@ const loadingApps = ref(true)
 
 onMounted(async () => {
   try { const { data } = await axios.get('/api/bench/info'); info.value = data } catch (e) { info.value = {} }
-  try { const { data } = await axios.post('/api/bench/sites'); sitesOutput.value = data.stdout || data.stderr || '' } catch (e: any) { sitesOutput.value = e?.response?.data?.stderr || String(e) } finally { loadingSites.value = false }
+  try { const { data } = await axios.get('/api/bench/sites'); sitesOutput.value = data.stdout || data.stderr || '' } catch (e: any) { sitesOutput.value = e?.response?.data?.stderr || String(e) } finally { loadingSites.value = false }
   try { const { data } = await axios.get('/api/bench/apps'); appsOutput.value = data.stdout || data.stderr || '' } catch (e: any) { appsOutput.value = e?.response?.data?.stderr || String(e) } finally { loadingApps.value = false }
 })
 </script>

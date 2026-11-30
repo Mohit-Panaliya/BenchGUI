@@ -61,13 +61,15 @@ const output = ref('')
 const newSite = ref({ site: '', admin_password: 'admin', mariadb_root_password: 'admin' })
 
 function parseSites(stdout: string): string[] {
-  return stdout.split('\n').map(s => s.trim()).filter(Boolean)
+  return stdout.split('\n')
+    .map(s => s.trim().replace(/^\*\s*/, ''))
+    .filter(s => s && !s.toLowerCase().startsWith('available sites'))
 }
 
 async function load() {
   loading.value = true
   try {
-    const { data } = await axios.post('/api/bench/sites')
+    const { data } = await axios.get('/api/bench/sites')
     sites.value = parseSites(data.stdout || '')
   } catch (e: any) {
     output.value = e?.response?.data?.stderr || String(e)
