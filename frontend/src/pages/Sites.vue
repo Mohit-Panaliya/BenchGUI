@@ -1,37 +1,75 @@
 <template>
-  <div class="p-5 space-y-6">
-    <PageHeader title="Sites" subtitle="Manage sites in this bench" />
-    <div class="bg-surface-white rounded-lg shadow p-4">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-medium">Sites</h3>
-        <Button variant="solid" @click="showCreate = true">New site</Button>
-      </div>
-      <div v-if="loading" class="text-ink-gray-5">Loading…</div>
-      <ul v-else class="divide-y divide-gray-100">
-        <li v-for="s in sites" :key="s" class="py-2 flex items-center justify-between">
-          <span class="font-mono text-sm">{{ s }}</span>
-          <div class="flex gap-2">
-            <Button size="sm" @click="openSite(s)">Open</Button>
-            <Button size="sm" variant="subtle" @click="migrate(s)">Migrate</Button>
-            <Button size="sm" variant="subtle" @click="backup(s)">Backup</Button>
-            <Button size="sm" variant="subtle" @click="clearCache(s)">Clear cache</Button>
-            <Button size="sm" variant="danger" @click="dropSite(s)">Drop</Button>
+  <div>
+    <div class="sticky top-0 z-10 shrink-0">
+      <PageHeader>
+        <div class="flex items-center justify-between w-full">
+          <div>
+            <h1 class="text-base font-semibold text-ink-gray-9">Sites</h1>
+            <p class="text-xs text-ink-gray-5">Manage sites in this bench</p>
           </div>
-        </li>
-        <li v-if="!sites.length" class="py-2 text-ink-gray-5">No sites found.</li>
-      </ul>
+          <Button variant="solid" @click="showCreate = true">
+            <template #prefix><LucidePlus class="h-4 w-4" /></template>
+            New site
+          </Button>
+        </div>
+      </PageHeader>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div v-if="loading" class="text-ink-gray-5 text-sm">Loading sites…</div>
+
+      <div v-else class="bg-surface-white rounded-lg border border-outline-gray-2 shadow-sm overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-gray-1 border-b border-outline-gray-2">
+            <tr>
+              <th class="text-left px-4 py-2.5 font-medium text-ink-gray-6">Site</th>
+              <th class="text-left px-4 py-2.5 font-medium text-ink-gray-6">Status</th>
+              <th class="text-right px-4 py-2.5 font-medium text-ink-gray-6">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-gray-2">
+            <tr v-for="s in sites" :key="s" class="hover:bg-surface-gray-1 transition">
+              <td class="px-4 py-3 font-mono text-ink-gray-9">{{ s }}</td>
+              <td class="px-4 py-3">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-green-2 text-ink-green-8">
+                  {{ s.startsWith('*') ? 'default' : 'active' }}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex items-center justify-end gap-1.5">
+                  <Button size="xs" variant="ghost" @click="openSite(s)">Open</Button>
+                  <Button size="xs" variant="ghost" @click="migrate(s)">Migrate</Button>
+                  <Button size="xs" variant="ghost" @click="backup(s)">Backup</Button>
+                  <Button size="xs" variant="ghost" @click="clearCache(s)">Clear cache</Button>
+                  <Button size="xs" variant="ghost" theme="red" @click="dropSite(s)">Drop</Button>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="!sites.length">
+              <td colspan="3" class="px-4 py-8 text-center text-ink-gray-5">No sites found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div v-if="output" class="bg-surface-white rounded-lg border border-outline-gray-2 shadow-sm">
+        <div class="px-5 py-3 border-b border-outline-gray-2">
+          <h3 class="text-sm font-semibold text-ink-gray-9">Output</h3>
+        </div>
+        <pre class="p-4 text-xs whitespace-pre-wrap font-mono text-ink-gray-7 max-h-96 overflow-auto">{{ output }}</pre>
+      </div>
     </div>
 
     <Dialog v-model="showCreate" title="Create new site">
-      <div class="space-y-3">
+      <div class="space-y-4">
         <FormControl label="Site name">
-          <input v-model="newSite.site" class="w-full border rounded px-3 py-2" placeholder="site.localhost" />
+          <input v-model="newSite.site" class="w-full border border-outline-gray-2 rounded px-3 py-2 bg-surface-white text-ink-gray-9" placeholder="site.localhost" />
         </FormControl>
         <FormControl label="Admin password">
-          <input v-model="newSite.admin_password" type="password" class="w-full border rounded px-3 py-2" />
+          <input v-model="newSite.admin_password" type="password" class="w-full border border-outline-gray-2 rounded px-3 py-2 bg-surface-white text-ink-gray-9" />
         </FormControl>
         <FormControl label="MariaDB root password">
-          <input v-model="newSite.mariadb_root_password" type="password" class="w-full border rounded px-3 py-2" />
+          <input v-model="newSite.mariadb_root_password" type="password" class="w-full border border-outline-gray-2 rounded px-3 py-2 bg-surface-white text-ink-gray-9" />
         </FormControl>
       </div>
       <template #actions>
@@ -39,10 +77,6 @@
         <Button variant="solid" :loading="creating" @click="createSite">Create</Button>
       </template>
     </Dialog>
-
-    <div v-if="output" class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
-      <pre class="text-xs whitespace-pre-wrap font-mono max-h-96 overflow-auto">{{ output }}</pre>
-    </div>
   </div>
 </template>
 
@@ -50,7 +84,8 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
-import { Button, Card, Dialog, FormControl, PageHeader } from 'frappe-ui'
+import { Button, Dialog, FormControl, PageHeader } from 'frappe-ui'
+import LucidePlus from '~icons/lucide/plus'
 
 const router = useRouter()
 const sites = ref<string[]>([])
