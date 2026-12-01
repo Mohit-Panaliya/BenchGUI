@@ -1,19 +1,23 @@
 <template>
-  <div class="min-h-screen flex">
-    <aside class="w-60 bg-white border-r border-gray-200 flex flex-col">
-      <div class="p-4 border-b border-gray-200">
-        <h1 class="text-lg font-semibold text-gray-900">BenchGUI</h1>
-        <p class="text-xs text-gray-500">Bench: {{ benchRoot }}</p>
+  <div class="flex h-screen bg-surface-white text-ink-gray-9">
+    <aside class="w-60 shrink-0 border-r border-outline-gray-2 bg-surface-white flex flex-col">
+      <div class="px-4 py-3 border-b border-outline-gray-2">
+        <h1 class="text-base font-semibold text-ink-gray-9">BenchGUI</h1>
+        <p class="text-xs text-ink-gray-5 truncate">{{ benchRoot }}</p>
       </div>
-      <nav class="flex-1 p-2 space-y-1">
-        <router-link v-for="l in links" :key="l.to" :to="l.to"
-          class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-gray-100"
-          active-class="bg-blue-50 text-blue-700 font-medium">
+      <nav class="flex-1 p-2 space-y-0.5 overflow-y-auto">
+        <router-link
+          v-for="l in links"
+          :key="l.to"
+          :to="l.to"
+          class="flex items-center gap-2 px-3 py-2 rounded-md text-sm text-ink-gray-7 hover:bg-surface-gray-2"
+          active-class="bg-surface-blue-2 text-ink-blue-7 font-medium"
+        >
           {{ l.label }}
         </router-link>
       </nav>
     </aside>
-    <main class="flex-1 p-6 overflow-auto">
+    <main class="flex-1 overflow-auto">
       <router-view />
     </main>
   </div>
@@ -28,8 +32,8 @@ const links = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/sites', label: 'Sites' },
   { to: '/apps', label: 'Apps' },
-  { to: '/command', label: 'Command Runner' },
   { to: '/deployment', label: 'Deployment' },
+  { to: '/command', label: 'Command Runner' },
 ]
 
 onMounted(async () => {

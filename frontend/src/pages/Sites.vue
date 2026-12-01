@@ -1,12 +1,12 @@
 <template>
-  <div class="space-y-6">
+  <div class="p-5 space-y-6">
     <PageHeader title="Sites" subtitle="Manage sites in this bench" />
-    <div class="bg-white rounded-lg shadow p-4">
+    <div class="bg-surface-white rounded-lg shadow p-4">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-medium">Sites</h3>
         <Button variant="solid" @click="showCreate = true">New site</Button>
       </div>
-      <div v-if="loading" class="text-gray-500">Loading…</div>
+      <div v-if="loading" class="text-ink-gray-5">Loading…</div>
       <ul v-else class="divide-y divide-gray-100">
         <li v-for="s in sites" :key="s" class="py-2 flex items-center justify-between">
           <span class="font-mono text-sm">{{ s }}</span>
@@ -18,7 +18,7 @@
             <Button size="sm" variant="danger" @click="dropSite(s)">Drop</Button>
           </div>
         </li>
-        <li v-if="!sites.length" class="py-2 text-gray-500">No sites found.</li>
+        <li v-if="!sites.length" class="py-2 text-ink-gray-5">No sites found.</li>
       </ul>
     </div>
 
@@ -40,7 +40,7 @@
       </template>
     </Dialog>
 
-    <div v-if="output" class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
+    <div v-if="output" class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
       <pre class="text-xs whitespace-pre-wrap font-mono max-h-96 overflow-auto">{{ output }}</pre>
     </div>
   </div>

@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-6">
+  <div class="p-5 space-y-6">
     <PageHeader title="Command Runner" subtitle="Run any bench command" />
-    <div class="bg-white rounded-lg shadow p-4">
+    <div class="bg-surface-white rounded-lg shadow p-4">
       <div class="space-y-3">
         <FormControl label="Site (optional)">
           <input v-model="site" class="w-full border rounded px-3 py-2" placeholder="dev.localhost" />
@@ -12,7 +12,7 @@
         <Button variant="solid" :loading="running" @click="run">Run</Button>
       </div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
       <pre class="text-xs whitespace-pre-wrap font-mono max-h-96 overflow-auto">{{ output }}</pre>
     </div>
   </div>

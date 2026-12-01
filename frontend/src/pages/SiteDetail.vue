@@ -1,12 +1,12 @@
 <template>
-  <div class="space-y-6">
+  <div class="p-5 space-y-6">
     <PageHeader :title="site" subtitle="Site details & operations" />
     <div class="flex gap-2">
       <Button variant="subtle" @click="$router.push('/sites')">← Back</Button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Operations</h3>
+      <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Operations</h3>
         <div class="space-y-2">
           <Button variant="solid" class="w-full" @click="migrate">Migrate</Button>
           <Button variant="subtle" class="w-full" @click="backup">Backup</Button>
@@ -14,7 +14,7 @@
           <Button variant="subtle" class="w-full" @click="useSite">Set as default site</Button>
         </div>
       </div>
-      <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Modes</h3>
+      <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Modes</h3>
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span>Maintenance mode</span>
@@ -28,12 +28,12 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Installed apps</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Installed apps</h3>
       <Button size="sm" variant="subtle" @click="loadApps" class="mb-2">Refresh</Button>
       <pre class="text-xs whitespace-pre-wrap font-mono max-h-64 overflow-auto">{{ appsOutput }}</pre>
     </div>
 
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Config</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Config</h3>
       <div class="flex gap-2 mb-2">
         <input v-model="cfgKey" placeholder="key" class="border rounded px-3 py-2 flex-1" />
         <input v-model="cfgValue" placeholder="value" class="border rounded px-3 py-2 flex-1" />
@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
       <pre class="text-xs whitespace-pre-wrap font-mono max-h-96 overflow-auto">{{ output }}</pre>
     </div>
   </div>

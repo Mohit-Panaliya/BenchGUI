@@ -1,21 +1,21 @@
 <template>
-  <div class="space-y-6">
+  <div class="p-5 space-y-6">
     <PageHeader title="Apps" subtitle="Install apps to a site" />
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Get app from git</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Get app from git</h3>
       <div class="flex gap-2 mb-2">
         <input v-model="getUrl" placeholder="https://github.com/.../app.git" class="border rounded px-3 py-2 flex-1" />
         <input v-model="getBranch" placeholder="branch (optional)" class="border rounded px-3 py-2 w-40" />
         <Button @click="getApp">Get</Button>
       </div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Install app to site</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Install app to site</h3>
       <div class="flex gap-2 mb-2">
         <input v-model="inst.site" placeholder="site name" class="border rounded px-3 py-2 flex-1" />
         <input v-model="inst.app" placeholder="app name" class="border rounded px-3 py-2 flex-1" />
         <Button @click="install">Install</Button>
       </div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Remove / uninstall app from site</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Remove / uninstall app from site</h3>
       <div class="flex gap-2 mb-2">
         <input v-model="rem.site" placeholder="site name" class="border rounded px-3 py-2 flex-1" />
         <input v-model="rem.app" placeholder="app name" class="border rounded px-3 py-2 flex-1" />
@@ -23,11 +23,11 @@
         <Button variant="danger" @click="uninstall">Uninstall</Button>
       </div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Bench apps (versions)</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Bench apps (versions)</h3>
       <Button size="sm" variant="subtle" @click="loadVersions" class="mb-2">Refresh</Button>
       <pre class="text-xs whitespace-pre-wrap font-mono max-h-96 overflow-auto">{{ versions }}</pre>
     </div>
-    <div class="bg-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
+    <div class="bg-surface-white rounded-lg shadow p-4"><h3 class="font-medium mb-3">Output</h3>
       <pre class="text-xs whitespace-pre-wrap font-mono max-h-96 overflow-auto">{{ output }}</pre>
     </div>
   </div>
