@@ -29,6 +29,7 @@ const links = [
   { to: '/sites', label: 'Sites' },
   { to: '/apps', label: 'Apps' },
   { to: '/command', label: 'Command Runner' },
+  { to: '/deployment', label: 'Deployment' },
 ]
 
 onMounted(async () => {

@@ -14,6 +14,7 @@ const router = createRouter({
     { path: '/sites/:name', component: () => import('./pages/SiteDetail.vue') },
     { path: '/apps', component: () => import('./pages/Apps.vue') },
     { path: '/command', component: () => import('./pages/CommandRunner.vue') },
+    { path: '/deployment', component: () => import('./pages/Deployment.vue') },
   ],
 })
 
