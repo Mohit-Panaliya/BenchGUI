@@ -1,12 +1,7 @@
 <template>
   <div class="flex h-screen bg-surface-white text-ink-gray-9">
     <Sidebar v-model:collapsed="collapsed" class="border-r border-outline-gray-2">
-      <SidebarHeader class="px-3 py-3 border-b border-outline-gray-2">
-        <div class="flex items-center gap-2">
-          <span class="text-base font-semibold text-ink-gray-9">BenchGUI</span>
-        </div>
-        <p class="text-xs text-ink-gray-5 truncate mt-0.5">{{ benchRoot }}</p>
-      </SidebarHeader>
+      <SidebarHeader title="BenchGUI" :subtitle="benchRoot" class="px-3 py-3 border-b border-outline-gray-2" />
       <div class="flex-1 overflow-y-auto p-2 space-y-0.5">
         <SidebarItem
           v-for="l in links"
