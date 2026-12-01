@@ -62,15 +62,9 @@
 
     <Dialog v-model="showCreate" title="Create new site">
       <div class="space-y-4">
-        <FormControl label="Site name">
-          <input v-model="newSite.site" class="w-full border border-outline-gray-2 rounded px-3 py-2 bg-surface-white text-ink-gray-9" placeholder="site.localhost" />
-        </FormControl>
-        <FormControl label="Admin password">
-          <input v-model="newSite.admin_password" type="password" class="w-full border border-outline-gray-2 rounded px-3 py-2 bg-surface-white text-ink-gray-9" />
-        </FormControl>
-        <FormControl label="MariaDB root password">
-          <input v-model="newSite.mariadb_root_password" type="password" class="w-full border border-outline-gray-2 rounded px-3 py-2 bg-surface-white text-ink-gray-9" />
-        </FormControl>
+        <FormControl label="Site name" type="text" v-model="newSite.site" placeholder="site.localhost" />
+        <FormControl label="Admin password" type="password" v-model="newSite.admin_password" />
+        <FormControl label="MariaDB root password" type="password" v-model="newSite.mariadb_root_password" />
       </div>
       <template #actions>
         <Button variant="subtle" @click="showCreate = false">Cancel</Button>

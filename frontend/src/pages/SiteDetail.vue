@@ -57,9 +57,9 @@
         <div class="px-5 py-3 border-b border-outline-gray-2">
           <h3 class="text-sm font-semibold text-ink-gray-9">Config</h3>
         </div>
-        <div class="p-4 flex gap-2">
-          <input v-model="cfgKey" placeholder="key" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
-          <input v-model="cfgValue" placeholder="value" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
+        <div class="p-4 flex gap-2 items-end">
+          <FormControl label="Key" type="text" v-model="cfgKey" placeholder="key" class="flex-1" />
+          <FormControl label="Value" type="text" v-model="cfgValue" placeholder="value" class="flex-1" />
           <Button @click="setConfig">Set</Button>
         </div>
       </div>
@@ -78,7 +78,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
-import { Button, PageHeader } from 'frappe-ui'
+import { Button, FormControl, PageHeader } from 'frappe-ui'
 import LucideArrowLeft from '~icons/lucide/arrow-left'
 
 const route = useRoute()

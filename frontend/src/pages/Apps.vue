@@ -17,8 +17,8 @@
           <h3 class="text-sm font-semibold text-ink-gray-9">Get app from git</h3>
         </div>
         <div class="p-4 flex gap-2">
-          <input v-model="getUrl" placeholder="https://github.com/.../app.git" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
-          <input v-model="getBranch" placeholder="branch (optional)" class="border border-outline-gray-2 rounded px-3 py-2 w-40 bg-surface-white text-ink-gray-9" />
+          <FormControl label="Git URL" type="text" v-model="getUrl" placeholder="https://github.com/.../app.git" class="flex-1" />
+          <FormControl label="Branch" type="text" v-model="getBranch" placeholder="branch (optional)" class="w-40" />
           <Button @click="getApp">Get</Button>
         </div>
       </div>
@@ -28,8 +28,8 @@
           <h3 class="text-sm font-semibold text-ink-gray-9">Install app to site</h3>
         </div>
         <div class="p-4 flex gap-2">
-          <input v-model="inst.site" placeholder="site name" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
-          <input v-model="inst.app" placeholder="app name" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
+          <FormControl label="Site" type="text" v-model="inst.site" placeholder="site name" class="flex-1" />
+          <FormControl label="App" type="text" v-model="inst.app" placeholder="app name" class="flex-1" />
           <Button @click="install">Install</Button>
         </div>
       </div>
@@ -39,8 +39,8 @@
           <h3 class="text-sm font-semibold text-ink-gray-9">Remove / uninstall app from site</h3>
         </div>
         <div class="p-4 flex gap-2">
-          <input v-model="rem.site" placeholder="site name" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
-          <input v-model="rem.app" placeholder="app name" class="border border-outline-gray-2 rounded px-3 py-2 flex-1 bg-surface-white text-ink-gray-9" />
+          <FormControl label="Site" type="text" v-model="rem.site" placeholder="site name" class="flex-1" />
+          <FormControl label="App" type="text" v-model="rem.app" placeholder="app name" class="flex-1" />
           <Button variant="subtle" @click="remove">Remove</Button>
           <Button variant="danger" @click="uninstall">Uninstall</Button>
         </div>
@@ -67,7 +67,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import axios from 'axios'
-import { Button, PageHeader } from 'frappe-ui'
+import { Button, FormControl, PageHeader } from 'frappe-ui'
 
 const output = ref('')
 const versions = ref('')

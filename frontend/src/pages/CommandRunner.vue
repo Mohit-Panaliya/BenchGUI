@@ -3,12 +3,8 @@
     <PageHeader title="Command Runner" subtitle="Run any bench command" />
     <div class="bg-surface-white rounded-lg shadow p-4">
       <div class="space-y-3">
-        <FormControl label="Site (optional)">
-          <input v-model="site" class="w-full border rounded px-3 py-2" placeholder="dev.localhost" />
-        </FormControl>
-        <FormControl label="Arguments (space separated)">
-          <input v-model="argsText" class="w-full border rounded px-3 py-2" placeholder="list-apps" />
-        </FormControl>
+        <FormControl label="Site (optional)" type="text" v-model="site" placeholder="dev.localhost" />
+        <FormControl label="Arguments (space separated)" type="text" v-model="argsText" placeholder="list-apps" />
         <Button variant="solid" :loading="running" @click="run">Run</Button>
       </div>
     </div>

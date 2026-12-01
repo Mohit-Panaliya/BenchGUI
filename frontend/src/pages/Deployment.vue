@@ -18,47 +18,53 @@
       <div class="bg-surface-white rounded-lg shadow p-4 space-y-3">
         <h3 class="font-medium">Nginx port</h3>
         <div class="flex gap-2">
-          <input v-model="nginxPort" placeholder="80" class="border rounded px-3 py-2 flex-1" />
+          <FormControl label="Port" type="text" v-model="nginxPort" placeholder="80" class="flex-1" />
           <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" @click="run('nginx-port', { port: nginxPort })">Set</button>
         </div>
       </div>
       <div class="bg-surface-white rounded-lg shadow p-4 space-y-3">
         <h3 class="font-medium">URL root</h3>
         <div class="flex gap-2">
-          <input v-model="urlSite" placeholder="site name" class="border rounded px-3 py-2 flex-1" />
-          <input v-model="urlRoot" placeholder="https://example.com" class="border rounded px-3 py-2 flex-1" />
+          <FormControl label="Site" type="text" v-model="urlSite" placeholder="site name" class="flex-1" />
+          <FormControl label="URL root" type="text" v-model="urlRoot" placeholder="https://example.com" class="flex-1" />
           <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" @click="run('url-root', { site: urlSite, url: urlRoot })">Set</button>
         </div>
       </div>
       <div class="bg-surface-white rounded-lg shadow p-4 space-y-3">
         <h3 class="font-medium">SSL certificate</h3>
         <div class="space-y-2">
-          <input v-model="ssl.site" placeholder="site name" class="border rounded px-3 py-2 w-full" />
-          <input v-model="ssl.certificate" placeholder="certificate path" class="border rounded px-3 py-2 w-full" />
-          <input v-model="ssl.key" placeholder="private key path" class="border rounded px-3 py-2 w-full" />
+          <FormControl label="Site" type="text" v-model="ssl.site" placeholder="site name" />
+          <FormControl label="Certificate path" type="text" v-model="ssl.certificate" placeholder="certificate path" />
+          <FormControl label="Private key path" type="text" v-model="ssl.key" placeholder="private key path" />
           <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" @click="run('ssl', ssl)">Set SSL</button>
         </div>
       </div>
       <div class="bg-surface-white rounded-lg shadow p-4 space-y-3">
         <h3 class="font-medium">Renew Let's Encrypt</h3>
         <div class="space-y-2">
-          <input v-model="renew.site" placeholder="site name" class="border rounded px-3 py-2 w-full" />
-          <input v-model="renew.email" placeholder="email (optional)" class="border rounded px-3 py-2 w-full" />
+          <FormControl label="Site" type="text" v-model="renew.site" placeholder="site name" />
+          <FormControl label="Email" type="text" v-model="renew.email" placeholder="email (optional)" />
           <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" @click="run('renew-letsencrypt', renew)">Renew</button>
         </div>
       </div>
       <div class="bg-surface-white rounded-lg shadow p-4 space-y-3">
         <h3 class="font-medium">Setup component</h3>
         <div class="flex gap-2">
-          <select v-model="setupComp" class="border rounded px-3 py-2 flex-1">
-            <option value="nginx">nginx</option>
-            <option value="supervisor">supervisor</option>
-            <option value="redis">redis</option>
-            <option value="mariadb">mariadb</option>
-            <option value="socketio">socketio</option>
-            <option value="backups">backups</option>
-            <option value="lets-encrypt">lets-encrypt</option>
-          </select>
+          <FormControl
+            label="Component"
+            type="select"
+            v-model="setupComp"
+            :options="[
+              { label: 'nginx', value: 'nginx' },
+              { label: 'supervisor', value: 'supervisor' },
+              { label: 'redis', value: 'redis' },
+              { label: 'mariadb', value: 'mariadb' },
+              { label: 'socketio', value: 'socketio' },
+              { label: 'backups', value: 'backups' },
+              { label: 'lets-encrypt', value: 'lets-encrypt' },
+            ]"
+            class="flex-1"
+          />
           <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" @click="run('setup', { component: setupComp })">Run setup</button>
         </div>
       </div>
@@ -77,7 +83,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import axios from 'axios'
-import { PageHeader } from 'frappe-ui'
+import { Button, FormControl, PageHeader } from 'frappe-ui'
 
 const output = ref('')
 const nginxPort = ref('80')
