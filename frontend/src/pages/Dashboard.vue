@@ -12,6 +12,41 @@
     </div>
 
     <div class="p-5 space-y-6">
+      <!-- Quick actions -->
+      <div class="bg-surface-white rounded-lg border border-outline-gray-2 shadow-sm p-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-medium text-ink-gray-5 mr-2">Quick actions:</span>
+          <Button size="sm" variant="subtle" @click="quickMigrateAll">
+            <template #prefix><LucideDatabase class="h-3.5 w-3.5" /></template>
+            Migrate all
+          </Button>
+          <Button size="sm" variant="subtle" @click="quickBackupAll">
+            <template #prefix><LucideDownload class="h-3.5 w-3.5" /></template>
+            Backup all
+          </Button>
+          <Button size="sm" variant="subtle" @click="quickClearAll">
+            <template #prefix><LucideRefreshCw class="h-3.5 w-3.5" /></template>
+            Clear cache all
+          </Button>
+          <Button size="sm" variant="subtle" @click="router.push('/sites')">
+            <template #prefix><LucideServer class="h-3.5 w-3.5" /></template>
+            Sites
+          </Button>
+          <Button size="sm" variant="subtle" @click="router.push('/apps')">
+            <template #prefix><LucidePackage class="h-3.5 w-3.5" /></template>
+            Apps
+          </Button>
+          <Button size="sm" variant="subtle" @click="router.push('/deployment')">
+            <template #prefix><LucideRocket class="h-3.5 w-3.5" /></template>
+            Deploy
+          </Button>
+          <Button size="sm" variant="subtle" @click="router.push('/command')">
+            <template #prefix><LucideTerminal class="h-3.5 w-3.5" /></template>
+            Command
+          </Button>
+        </div>
+      </div>
+
       <!-- Summary cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-surface-white rounded-lg border border-outline-gray-2 p-4 shadow-sm">
@@ -80,15 +115,35 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 import { Button, PageHeader } from 'frappe-ui'
+import { useRouter } from 'vue-router'
 import LucideServer from '~icons/lucide/server'
 import LucidePackage from '~icons/lucide/package'
 import LucideCheckCircle from '~icons/lucide/check-circle'
+import LucideDatabase from '~icons/lucide/database'
+import LucideDownload from '~icons/lucide/download'
+import LucideRefreshCw from '~icons/lucide/refresh-cw'
+import LucideRocket from '~icons/lucide/rocket'
+import LucideTerminal from '~icons/lucide/terminal'
 
+const router = useRouter()
 const info = ref<any>({})
 const sitesOutput = ref('')
 const appsOutput = ref('')
 const loadingSites = ref(true)
 const loadingApps = ref(true)
+
+async function quickMigrateAll() {
+  const sites = (sitesOutput.value || '').split('\\n').map(s => s.trim().replace(/^\\*\\s*/, '')).filter(s => s && !s.toLowerCase().startsWith('available sites'))
+  for (const s of sites) { try { await axios.post('/api/bench/sites/migrate', { site: s }) } catch (e) {} }
+}
+async function quickBackupAll() {
+  const sites = (sitesOutput.value || '').split('\\n').map(s => s.trim().replace(/^\\*\\s*/, '')).filter(s => s && !s.toLowerCase().startsWith('available sites'))
+  for (const s of sites) { try { await axios.post('/api/bench/sites/backup', { site: s }) } catch (e) {} }
+}
+async function quickClearAll() {
+  const sites = (sitesOutput.value || '').split('\\n').map(s => s.trim().replace(/^\\*\\s*/, '')).filter(s => s && !s.toLowerCase().startsWith('available sites'))
+  for (const s of sites) { try { await axios.post('/api/bench/sites/clear-cache', { site: s }) } catch (e) {} }
+}
 
 async function loadSites() {
   loadingSites.value = true
